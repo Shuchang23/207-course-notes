@@ -4,7 +4,8 @@ public class Rectangle {
 
     /**
      * Create a rectangle with the given width and height.
-     * @param width the width of the rectangle
+     *
+     * @param width  the width of the rectangle
      * @param height the height of the rectange
      */
 
@@ -13,21 +14,23 @@ public class Rectangle {
         this.height = height;
     }
 
-    public double area(){
+    public double area() {
         return width * height;
     }
 
     /**
-     * scales the rectangle by multiplying its height and width by factor
+     * scales the rectangle by multiplying its height and width by factor.
+     *
      * @param factor the amount to scale
      */
     public void scale(double factor) {
-      width = width * factor;
-      height = height * factor;
+        width = width * factor;
+        height = height * factor;
     }
 
     /**
-     * Returns whether this rectangle has a larger area
+     * Returns whether this rectangle has a larger area.
+     *
      * @param other the rectangle to compare with
      * @return true iff this rectangle's area is greater
      */
