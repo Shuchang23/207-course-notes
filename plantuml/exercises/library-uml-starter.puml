@@ -27,7 +27,7 @@ abstract class Item {
   + getCatalogueNumber() : String
 }
 
-abstract class BorrowableItem{
+abstract class BorrowableItem {
   - loanPeriodWeeks: int
   - onLoan : boolean
   - holds : List<Hold>
@@ -45,7 +45,7 @@ class DVD {
   + DVD(title : String, catalogueNumber : String)
 }
 
-class ReferenceItem{
+class ReferenceItem {
   + ReferenceItem(title : String, catalogueNumber: String)
 }
 
