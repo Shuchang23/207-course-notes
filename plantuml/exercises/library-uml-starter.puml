@@ -27,19 +27,44 @@ abstract class Item {
   + getCatalogueNumber() : String
 }
 
-' TODO: add boxes for Book and DVD. What differs between them — a whole class,
-'       or just the value of a loan-period field?
+abstract class BorrowableItem{
+  - loanPeriodWeeks: int
+  - onLoan : boolean
+  - holds : List<Hold>
+  + getLoanPeriodWeeks() : int
+  + isOnLoan() : boolean
+  + borrow(member: Member) : void
+  + placeHold(member : Member) : void
+}
 
-' TODO: reference-only items cannot be borrowed at all. Decide how to say that
-'       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
-'       only some items realize?
+class Book {
+  + Book (title : String, catalogueNumber : String)
+}
 
-' TODO: add Member and Librarian. What do they have in common? Add the common
-'       supertype if you think one is warranted.
+class DVD {
+  + DVD(title : String, catalogueNumber : String)
+}
 
-' TODO: add whatever represents a hold, and connect it to the classes that need
-'       to know about it.
+class ReferenceItem{
+  + ReferenceItem(title : String, catalogueNumber: String)
+}
 
-' TODO: add the arrows between all of your types.
+class Member {
+  - memberNumber : String
+  - lateFee : double
+  + logIn(memberNumber : String) : boolean
+  + borrow(item : BorrowableItem) : void
+  + placeHold(item: BorrowableItem) : void
+  + clearLateFee() : void
+}
+
+Item <|-- BorrowableItem
+Item <|-- ReferenceItem
+BorrowableItem <|-- Book
+BorrowableItem <|-- DVD
+
+Catalogue --> "*" Item
+BorrowableItem ->> "*" Hold
+Hold ->> "1" Member
 
 @enduml
